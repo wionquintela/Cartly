@@ -1,11 +1,11 @@
 import { GroceryItem, useGroceryStore } from "@/store/grocery-store";
-import { capitalizeFirstLetter } from "@/utils/formatter";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { cssInterop } from "nativewind";
 import { memo, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import CircleCheckbox from "../CircleCheckbox";
 import CustomModal from "../Modal";
+import PriorityBadge from "../PriorityBadge";
 
 cssInterop(Ionicons, {
   className: {
@@ -78,7 +78,7 @@ const ListCard = memo(
             />
           </View>
           <View className="ml-2 flex flex-col justify-start w-1/2">
-            <Text className="text-base-content text-sm">{name}</Text>
+            <Text className="text-base-content text-md">{name}</Text>
             <View className="mt-3 mb-5 flex self-start justify-center bg-primary/25 p-2 rounded-md">
               <Text className="text-primary text-[8px]">{category}</Text>
             </View>
@@ -109,13 +109,7 @@ const ListCard = memo(
             </View>
           </View>
           <View className="flex w-auto flex-row items-start justify-end">
-            <View
-              className={`rounded-full py-2 px-5 border border-2 ${priority === "high" ? "border-red-200/75" : priority === "medium" ? "border-green-200/75" : "border-blue-200/75"}`}
-            >
-              <Text className={`text-[8px] text-base-content `}>
-                {capitalizeFirstLetter(priority)}
-              </Text>
-            </View>
+            <PriorityBadge priority={priority} />
             <Pressable
               onPress={handleRemove}
               disabled={isRemoveClicked}
