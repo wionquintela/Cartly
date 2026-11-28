@@ -134,6 +134,14 @@ export const useGroceryStore = create<GroceryStore>((set, get) => ({
     const nextPurchased = !currentItem.purchased;
     set({ error: null });
     try {
+      //optimistic ui update
+      set((state) => ({
+        error: null,
+        items: state.items.map((item) =>
+          item.id === id ? { ...item, purchased: nextPurchased } : item,
+        ),
+      }));
+
       const res = await fetch(`/api/items/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
