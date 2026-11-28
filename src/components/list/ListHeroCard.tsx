@@ -5,7 +5,6 @@ import * as Progress from "react-native-progress";
 const ListHeroCard = () => {
   const { items, isLoading } = useGroceryStore();
   const completedCount = items.filter((item) => item.purchased).length;
-  const pendingCount = items.filter((item) => !item.purchased).length;
   const progress = items.length > 0 ? completedCount / items.length : 0;
 
   if (isLoading) {
@@ -21,11 +20,7 @@ const ListHeroCard = () => {
         </Text>
         <View className="w-full  flex-row items-center">
           <Text className="mx-1 text-xs text-neutral-content/75">
-            {pendingCount} pending
-          </Text>
-          <Text className="text-neutral-content/75 pb-1">·</Text>
-          <Text className="mx-1 text-xs text-neutral-content/75">
-            {completedCount} completed
+            {completedCount} out of {items.length} completed
           </Text>
         </View>
         <View className="py-2">
