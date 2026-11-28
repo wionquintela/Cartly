@@ -36,6 +36,8 @@ const ListScreen = () => {
     }
   }
 
+  console.log(items);
+
   return (
     <View className="flex-1 bg-base-200 pt-5 px-5">
       <TabScreenBackground />
