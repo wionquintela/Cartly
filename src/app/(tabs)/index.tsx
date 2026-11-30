@@ -5,6 +5,7 @@ import { useGroceryStore } from "@/store/grocery-store";
 import { useClerk, useUser } from "@clerk/expo";
 import { useEffect, useState } from "react";
 import { FlatList, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const ListScreen = () => {
   const { user, isLoaded } = useUser();
@@ -39,7 +40,7 @@ const ListScreen = () => {
   console.log(items);
 
   return (
-    <View className="flex-1 bg-base-200 pt-5 px-5">
+    <SafeAreaView edges={["top"]} className="flex-1 bg-base-200 pt-5 px-5">
       <TabScreenBackground />
       <FlatList
         showsVerticalScrollIndicator={false}
@@ -52,7 +53,7 @@ const ListScreen = () => {
         keyExtractor={(item) => item.id}
         ListHeaderComponent={
           <View>
-            <View className="mt-10">
+            <View>
               <ListHeroCard />
             </View>
             <View className="flex-row items-center justify-between mx-4 mt-3">
@@ -66,7 +67,7 @@ const ListScreen = () => {
           </View>
         }
       />
-    </View>
+    </SafeAreaView>
   );
 };
 

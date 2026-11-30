@@ -3,6 +3,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { cssInterop } from "nativewind";
 import { memo, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import CategoryBadge from "../CategoryBadge";
 import CircleCheckbox from "../CircleCheckbox";
 import CustomModal from "../Modal";
 import PriorityBadge from "../PriorityBadge";
@@ -79,9 +80,11 @@ const ListCard = memo(
           </View>
           <View className="ml-2 flex flex-col justify-start w-1/2">
             <Text className="text-base-content text-md">{name}</Text>
-            <View className="mt-3 mb-5 flex self-start justify-center bg-primary/25 p-2 rounded-md">
-              <Text className="text-primary text-[8px]">{category}</Text>
+            <View className="flex flex-row items-center mt-3 mb-5 gap-2">
+              <CategoryBadge category={category} />
+              <PriorityBadge priority={priority} />
             </View>
+
             <View className="flex flex-row justify-between items-center">
               <Pressable
                 onPress={() => handleQuantityChange(-1)}
@@ -91,7 +94,7 @@ const ListCard = memo(
                 <Ionicons
                   name="remove-outline"
                   size={20}
-                  className="text-base-content"
+                  className={`${isRemoveClicked || purchased ? "text-base-content/50" : "text-base-content"}`}
                 />
               </Pressable>
               <Text className="mx-5 text-sm text-base-content">{quantity}</Text>
@@ -103,13 +106,12 @@ const ListCard = memo(
                 <Ionicons
                   name="add-outline"
                   size={20}
-                  className="text-base-content"
+                  className={`${isRemoveClicked || purchased ? "text-base-content/50" : "text-base-content"}`}
                 />
               </Pressable>
             </View>
           </View>
           <View className="flex w-auto flex-row items-start justify-end">
-            <PriorityBadge priority={priority} />
             <Pressable
               onPress={handleRemove}
               disabled={isRemoveClicked}

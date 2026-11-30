@@ -26,7 +26,7 @@ const CircleCheckbox = ({ isChecked, handleTogglePurchased }: ChildProps) => {
           <Ionicons
             name="checkmark-outline"
             size={20}
-            className="text-base-300"
+            className="text-base-100"
           />
         ) : (
           ""
