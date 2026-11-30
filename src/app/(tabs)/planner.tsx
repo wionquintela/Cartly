@@ -1,3 +1,4 @@
+import PlannerForms from "@/components/planner/PlannerForms";
 import PlannerHeroCard from "@/components/planner/PlannerHeroCard";
 import TabScreenBackground from "@/components/TabScreenBackground";
 import { Text, View } from "react-native";
@@ -13,6 +14,9 @@ const PlannerPage = () => {
           <Text>
             Add items including name, quantity, category, and priority level.
           </Text>
+        </View>
+        <View>
+          <PlannerForms />
         </View>
       </SafeAreaView>
     </View>
