@@ -40,7 +40,7 @@ const ListScreen = () => {
   console.log(items);
 
   return (
-    <View className="flex-1 bg-base-200 pt-5 px-5">
+    <SafeAreaView edges={["top"]} className="flex-1 bg-base-200 pt-5 px-5">
       <TabScreenBackground />
       <FlatList
         showsVerticalScrollIndicator={false}
@@ -52,7 +52,7 @@ const ListScreen = () => {
         )}
         keyExtractor={(item) => item.id}
         ListHeaderComponent={
-          <SafeAreaView>
+          <View>
             <View>
               <ListHeroCard />
             </View>
@@ -64,10 +64,10 @@ const ListScreen = () => {
                 {items.length} active
               </Text>
             </View>
-          </SafeAreaView>
+          </View>
         }
       />
-    </View>
+    </SafeAreaView>
   );
 };
 

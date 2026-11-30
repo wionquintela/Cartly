@@ -1,4 +1,4 @@
-import PlannerHeroCard from "@/components/PlannerHeroCard";
+import PlannerHeroCard from "@/components/planner/PlannerHeroCard";
 import TabScreenBackground from "@/components/TabScreenBackground";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
