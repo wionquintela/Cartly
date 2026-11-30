@@ -1,6 +1,6 @@
 import PlannerHeroCard from "@/components/planner/PlannerHeroCard";
 import TabScreenBackground from "@/components/TabScreenBackground";
-import { View } from "react-native";
+import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 const PlannerPage = () => {
   return (
@@ -8,6 +8,12 @@ const PlannerPage = () => {
       <TabScreenBackground />
       <SafeAreaView>
         <PlannerHeroCard />
+        <View>
+          <Text>BUILD YOUR LIST</Text>
+          <Text>
+            Add items including name, quantity, category, and priority level.
+          </Text>
+        </View>
       </SafeAreaView>
     </View>
   );
