@@ -94,7 +94,7 @@ const ListCard = memo(
                 <Ionicons
                   name="remove-outline"
                   size={20}
-                  className="text-base-content"
+                  className={`${isRemoveClicked || purchased ? "text-base-content/50" : "text-base-content"}`}
                 />
               </Pressable>
               <Text className="mx-5 text-sm text-base-content">{quantity}</Text>
@@ -106,7 +106,7 @@ const ListCard = memo(
                 <Ionicons
                   name="add-outline"
                   size={20}
-                  className="text-base-content"
+                  className={`${isRemoveClicked || purchased ? "text-base-content/50" : "text-base-content"}`}
                 />
               </Pressable>
             </View>
