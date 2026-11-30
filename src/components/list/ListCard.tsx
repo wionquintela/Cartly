@@ -3,6 +3,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { cssInterop } from "nativewind";
 import { memo, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import CategoryBadge from "../CategoryBadge";
 import CircleCheckbox from "../CircleCheckbox";
 import CustomModal from "../Modal";
 import PriorityBadge from "../PriorityBadge";
@@ -80,9 +81,7 @@ const ListCard = memo(
           <View className="ml-2 flex flex-col justify-start w-1/2">
             <Text className="text-base-content text-md">{name}</Text>
             <View className="flex flex-row items-center mt-3 mb-5 gap-2">
-              <View className="flex self-start justify-center bg-primary/25 p-2 rounded-md border">
-                <Text className="text-primary text-[8px]">{category}</Text>
-              </View>
+              <CategoryBadge category={category} />
               <PriorityBadge priority={priority} />
             </View>
 
