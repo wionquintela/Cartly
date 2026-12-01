@@ -41,17 +41,17 @@ const PlannerHeroCard = () => {
       <View className="flex flex-row gap-2">
         <View className="flex-1 flex flex-col rounded-lg bg-base-100 border border-base-300 p-3">
           <Text className="text-[8px] text-base-content/75">PENDING</Text>
-          <Text className="text-xs text-base-content/75">{pendingItems}</Text>
+          <Text className="text-sm text-base-content/75">{pendingItems}</Text>
         </View>
         <View className="flex-1 flex flex-col rounded-lg bg-base-100 border border-base-300 p-3">
           <Text className="text-[8px] text-base-content/75">HIGH PRIORITY</Text>
-          <Text className="text-xs text-base-content/75">
+          <Text className="text-sm text-base-content/75">
             {highPriorityItems}
           </Text>
         </View>
         <View className="flex-1 flex flex-col rounded-lg bg-base-100 border border-base-300 p-3">
           <Text className="text-[8px] text-base-content/75">UNITS</Text>
-          <Text className="text-xs text-base-content/75">{totalItems}</Text>
+          <Text className="text-sm  text-base-content/75">{totalItems}</Text>
         </View>
       </View>
     </View>

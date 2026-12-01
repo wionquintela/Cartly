@@ -1,10 +1,62 @@
-import { View, Text } from "react-native";
-import React from "react";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { cssInterop } from "nativewind";
+import { Text, TextInput, View } from "react-native";
+import CategoryBadge from "../CategoryBadge";
+
+cssInterop(Ionicons, {
+  className: {
+    target: "style",
+    nativeStyleToProp: {
+      color: true,
+    },
+  },
+});
 
 const PlannerForms = () => {
+  const categories = ["Dairy", "Produce", "Snacks", "Pantry", "Bakery"];
   return (
-    <View>
-      <Text>PlannerForms</Text>
+    <View className="flex flex-col gap-5 justify-between w-full border border-base-300 rounded-[25px] py-5 px-7 bg-base-100">
+      <View className="flex flex-col w-full">
+        <Text className="text-base-content/75 text-sm">Item name</Text>
+        <View className="flex flex-row items-center mt-3 rounded-lg bg-primary/25 border border-primary/75 p-2">
+          <Ionicons
+            name="bag-handle"
+            size={25}
+            className="text-primary-content/75 pl-1 pr-3"
+          />
+          <TextInput
+            placeholder="Ex. Eggs"
+            className="text-primary-content/75 text-xs flex-1"
+          ></TextInput>
+        </View>
+      </View>
+      <View className="flex flex-col w-full">
+        <Text className="text-base-content/75 text-sm">Quantity</Text>
+        <View className="flex flex-row items-center mt-3 rounded-lg bg-primary/25 border border-primary/75 p-2">
+          <Text className="text-primary-content/75 px-3">#</Text>
+          <TextInput
+            placeholder="1"
+            className="text-primary-content/75 text-xs flex-1"
+          ></TextInput>
+        </View>
+      </View>
+      <View className="flex flex-col w-full">
+        <Text className="text-base-content/75 text-sm">Category</Text>
+        <View className="flex flex-row flex-wrap">
+          {categories.map((category) => {
+            return (
+              <View className="mx-1 my-2">
+                <CategoryBadge
+                  parentStyle="flex self-start justify-center bg-primary/25 py-2 px-4 rounded-md border border-primary"
+                  textStyle="text-primary text-xs"
+                  category={category}
+                />
+                ;
+              </View>
+            );
+          })}
+        </View>
+      </View>
     </View>
   );
 };
