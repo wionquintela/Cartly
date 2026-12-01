@@ -2,12 +2,14 @@ import { Text, View } from "react-native";
 
 interface ChildProps {
   category: string;
+  parentStyle: string;
+  textStyle: string;
 }
 
-const CategoryBadge = ({ category }: ChildProps) => {
+const CategoryBadge = ({ category, parentStyle, textStyle }: ChildProps) => {
   return (
-    <View className="flex self-start justify-center bg-primary/25 p-2 rounded-md border border-primary">
-      <Text className="text-primary text-[8px]">{category}</Text>
+    <View className={parentStyle}>
+      <Text className={textStyle}>{category}</Text>
     </View>
   );
 };

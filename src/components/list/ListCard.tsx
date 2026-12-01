@@ -81,7 +81,11 @@ const ListCard = memo(
           <View className="ml-2 flex flex-col justify-start w-1/2">
             <Text className="text-base-content text-md">{name}</Text>
             <View className="flex flex-row items-center mt-3 mb-5 gap-2">
-              <CategoryBadge category={category} />
+              <CategoryBadge
+                parentStyle="flex self-start justify-center bg-primary/25 p-2 rounded-md border border-primary"
+                textStyle="text-primary text-[8px]"
+                category={category}
+              />
               <PriorityBadge priority={priority} />
             </View>
 

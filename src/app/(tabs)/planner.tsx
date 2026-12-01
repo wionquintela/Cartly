@@ -9,9 +9,10 @@ const PlannerPage = () => {
       <TabScreenBackground />
       <SafeAreaView>
         <PlannerHeroCard />
-        <View>
-          <Text>BUILD YOUR LIST</Text>
-          <Text>
+
+        <View className="p-3">
+          <Text className="text-sm text-base-content/75">BUILD YOUR LIST</Text>
+          <Text className="text-[10px] text-base-content/75">
             Add items including name, quantity, category, and priority level.
           </Text>
         </View>
