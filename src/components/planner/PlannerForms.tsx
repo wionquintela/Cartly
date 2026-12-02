@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { cssInterop } from "nativewind";
-import { Text, TextInput, View } from "react-native";
+import { Pressable, Text, TextInput, View } from "react-native";
 import CategoryBadge from "../CategoryBadge";
 import PriorityBadge from "../PriorityBadge";
 
@@ -47,9 +47,9 @@ const PlannerForms = () => {
         <View className="flex flex-row flex-wrap">
           {categories.map((category) => {
             return (
-              <View className="mx-1 mt-3 mb-2">
+              <View className="mx-1 mt-3">
                 <CategoryBadge
-                  parentStyle="flex self-start justify-center bg-primary/25 py-2 px-4 rounded-md border border-primary"
+                  parentStyle="flex self-start justify-center bg-primary/25 py-2 px-4 rounded-l-full rounded-r-full border border-primary"
                   textStyle="text-primary text-xs"
                   category={category}
                 />
@@ -65,7 +65,7 @@ const PlannerForms = () => {
             return (
               <View className="flex-1 mx-2">
                 <PriorityBadge
-                  parentStyle="flex justify-center bg-primary/25 py-2 px-4 rounded-md border border-primary"
+                  parentStyle="flex justify-center bg-primary/25 py-2 px-4 rounded-l-full rounded-r-full border border-primary"
                   textStyle="text-primary text-xs"
                   priority={priority}
                 />
@@ -74,6 +74,9 @@ const PlannerForms = () => {
           })}
         </View>
       </View>
+      <Pressable className="mt-3 flex justify-center items-center rounded-md p-5 border border-base-300">
+        <Text className="text-base-content font-bold">Add to List</Text>
+      </Pressable>
     </View>
   );
 };
