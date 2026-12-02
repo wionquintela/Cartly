@@ -86,7 +86,11 @@ const ListCard = memo(
                 textStyle="text-primary text-[8px]"
                 category={category}
               />
-              <PriorityBadge priority={priority} />
+              <PriorityBadge
+                priority={priority}
+                parentStyle={`rounded-md p-2 border ${priority === "high" ? "border-red-500 bg-red-100" : priority === "medium" ? "border-green-500 bg-green-100" : "border-blue-500 bg-blue-100"}`}
+                textStyle={`text-[8px] text-base-content ${priority === "high" ? "text-red-500" : priority === "medium" ? "text-green-500" : "text-blue-500 "}`}
+              />
             </View>
 
             <View className="flex flex-row justify-between items-center">
