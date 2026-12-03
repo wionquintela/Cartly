@@ -82,13 +82,13 @@ const ListCard = memo(
             <Text className="text-base-content text-md">{name}</Text>
             <View className="flex flex-row items-center mt-3 mb-5 gap-2">
               <CategoryBadge
-                parentStyle="flex self-start justify-center bg-primary/25 p-2 rounded-md border border-primary"
+                parentStyle="flex self-start justify-center bg-primary/25 px-3 py-2 rounded-l-full rounded-r-full border border-primary"
                 textStyle="text-primary text-[8px]"
                 category={category}
               />
               <PriorityBadge
                 priority={priority}
-                parentStyle={`rounded-md p-2 border ${priority === "high" ? "border-red-500 bg-red-100" : priority === "medium" ? "border-green-500 bg-green-100" : "border-blue-500 bg-blue-100"}`}
+                parentStyle={`px-3 py-2 rounded-l-full rounded-r-full border ${priority === "high" ? "border-red-500 bg-red-100" : priority === "medium" ? "border-green-500 bg-green-100" : "border-blue-500 bg-blue-100"}`}
                 textStyle={`text-[8px] text-base-content ${priority === "high" ? "text-red-500" : priority === "medium" ? "text-green-500" : "text-blue-500 "}`}
               />
             </View>
@@ -97,7 +97,7 @@ const ListCard = memo(
               <Pressable
                 onPress={() => handleQuantityChange(-1)}
                 disabled={isRemoveClicked || purchased}
-                className={`${isRemoveClicked || purchased ? "bg-base-200" : ""} p-3 border border-base-300 rounded active:bg-base-200`}
+                className={`${isRemoveClicked || purchased ? "bg-base-200" : ""} p-3 border border-base-300 rounded-[10px] active:bg-base-200`}
               >
                 <Ionicons
                   name="remove-outline"
@@ -109,7 +109,7 @@ const ListCard = memo(
               <Pressable
                 onPress={() => handleQuantityChange(+1)}
                 disabled={isRemoveClicked || purchased}
-                className={`${isRemoveClicked || purchased ? "bg-base-200" : ""} p-3 border border-base-300 rounded active:bg-base-200`}
+                className={`${isRemoveClicked || purchased ? "bg-base-200" : ""} p-3 border border-base-300 rounded-[10px] active:bg-base-200`}
               >
                 <Ionicons
                   name="add-outline"
