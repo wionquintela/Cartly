@@ -4,6 +4,7 @@ import {
   useGroceryStore,
 } from "@/store/grocery-store";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { useRouter } from "expo-router";
 import { cssInterop } from "nativewind";
 import { useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
@@ -22,6 +23,8 @@ cssInterop(Ionicons, {
 
 const PlannerForms = () => {
   const { addItem } = useGroceryStore();
+  const router = useRouter();
+  //item states
   const categories: GroceryCategory[] = [
     "Dairy",
     "Produce",
@@ -69,6 +72,7 @@ const PlannerForms = () => {
       });
       //clear after
       setItem({ name: "", quantity: 1, category: "", priority: "" });
+      router.push("/(tabs)");
     } catch (error) {
       setError({ title: "Error", message: "Something went wrong" });
       setShowModal(true);
