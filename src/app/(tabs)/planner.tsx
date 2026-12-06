@@ -8,7 +8,7 @@ const PlannerPage = () => {
     <View className="flex-1 bg-base-200 pt-5 px-5">
       <TabScreenBackground />
       <SafeAreaView className="flex-1" edges={["top"]}>
-        <ScrollView>
+        <ScrollView showsVerticalScrollIndicator={false}>
           <PlannerHeroCard />
           <View className="p-3">
             <Text className="text-sm text-base-content/75">
