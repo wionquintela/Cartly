@@ -12,11 +12,12 @@ const InsightsHeroSection = () => {
     <View>
       <UserCard />
       <View className="flex flex-row mt-5 gap-2 items-stretch">
-        {insightCardContent.map((insight) => {
+        {insightCardContent.map((insight, index) => {
           return (
             <InsightCard
               {...insight}
-              style="flex-1 flex-col bg-base-100 rounded-2xl border border-base-content/25 p-3"
+              key={insight.title}
+              style="flex-1 flex-col bg-base-100 rounded-2xl border border-base-300 p-3"
             />
           );
         })}
