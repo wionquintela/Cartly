@@ -1,10 +1,26 @@
 import { View } from "react-native";
+import InsightCard from "./InsightCard";
 import UserCard from "./UserCard";
 
 const InsightsHeroSection = () => {
+  const insightCardContent = [
+    { icon: "clock", title: "PENDING", total: 6 },
+    { icon: "check", title: "COMPLETED", total: 3 },
+    { icon: "stack", title: "TOTAL", total: 9 },
+  ];
   return (
     <View>
       <UserCard />
+      <View className="flex flex-row mt-5 gap-2 items-stretch">
+        {insightCardContent.map((insight) => {
+          return (
+            <InsightCard
+              {...insight}
+              style="flex-1 flex-col bg-base-100 rounded-2xl border border-base-content/25 p-3"
+            />
+          );
+        })}
+      </View>
     </View>
   );
 };
