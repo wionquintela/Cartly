@@ -1,22 +1,17 @@
+import InsightsHeroSection from "@/components/insights/InsightsHeroSection";
 import TabScreenBackground from "@/components/TabScreenBackground";
-import { ScrollView, Text, View } from "react-native";
+import { ScrollView, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const InsightsPage = () => {
   return (
-    <View className="flex-1 bg-base-200">
+    <View className="flex-1 bg-base-200 pt-5 px-5">
       <TabScreenBackground />
-      <ScrollView
-        className="flex-1 py-4 bg-transparent"
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{
-          padding: 20,
-          gap: 14,
-        }}
-      >
-        <View>
-          <Text>Insights</Text>
-        </View>
-      </ScrollView>
+      <SafeAreaView className="flex-1" edges={["top"]}>
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <InsightsHeroSection />
+        </ScrollView>
+      </SafeAreaView>
     </View>
   );
 };
