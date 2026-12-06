@@ -2,7 +2,15 @@ import { View } from "react-native";
 import InsightCard from "./InsightCard";
 import UserCard from "./UserCard";
 
-const InsightsHeroSection = () => {
+interface ChildProps {
+  pending: number;
+  completed: number;
+  total: number;
+}
+
+const InsightsHeroSection = (
+  // { pending, completed, total }: ChildProps
+) => {
   const insightCardContent = [
     { icon: "clock", title: "PENDING", total: 6 },
     { icon: "check", title: "COMPLETED", total: 3 },
