@@ -1,21 +1,18 @@
+import { useGroceryStore } from "@/store/grocery-store";
 import { View } from "react-native";
 import InsightCard from "./InsightCard";
 import UserCard from "./UserCard";
 
-interface ChildProps {
-  pending: number;
-  completed: number;
-  total: number;
-}
-
-const InsightsHeroSection = (
-  // { pending, completed, total }: ChildProps
-) => {
+const InsightsHeroSection = () => {
+  const { items } = useGroceryStore();
+  const completedCount = items.filter((item) => item.purchased).length;
+  const pendingCount = items.length - completedCount;
   const insightCardContent = [
-    { icon: "clock", title: "PENDING", total: 6 },
-    { icon: "check", title: "COMPLETED", total: 3 },
-    { icon: "stack", title: "TOTAL", total: 9 },
+    { icon: "clock", title: "PENDING", total: pendingCount },
+    { icon: "check", title: "COMPLETED", total: completedCount },
+    { icon: "stack", title: "TOTAL", total: items.length },
   ];
+
   return (
     <View>
       <UserCard />
@@ -24,7 +21,7 @@ const InsightsHeroSection = (
           return (
             <InsightCard
               {...insight}
-              key={insight.title}
+              key={insight.title || index}
               style="flex-1 flex-col bg-base-100 rounded-2xl border border-base-300 p-3"
             />
           );
