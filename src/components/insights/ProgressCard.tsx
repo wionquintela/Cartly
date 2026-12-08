@@ -3,9 +3,14 @@ import { Text, View } from "react-native";
 import * as Progress from "react-native-progress";
 
 const ProgressCard = () => {
-  const { items } = useGroceryStore();
+  const { items, isLoading } = useGroceryStore();
   const completedCount = items.filter((item) => item.purchased).length;
-  const percentage = Math.floor((completedCount / items.length) * 100);
+  const progress = items.length > 0 ? completedCount / items.length : 0;
+  const percentage = Math.floor(progress * 100);
+
+  if (isLoading) {
+    return null;
+  }
   return (
     <View className="mt-5 flex-1 flex-col bg-base-100 rounded-3xl border border-base-300 p-5">
       <View className="flex flex-row justify-between">
@@ -14,7 +19,7 @@ const ProgressCard = () => {
       </View>
       <View className="mt-4">
         <Progress.Bar
-          progress={completedCount / items.length}
+          progress={progress}
           width={null}
           height={20}
           color={"#419400"}

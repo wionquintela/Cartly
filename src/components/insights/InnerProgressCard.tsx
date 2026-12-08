@@ -1,12 +1,17 @@
 import { Text, View } from "react-native";
 import * as Progress from "react-native-progress";
 
-const InnerProgressCard = () => {
+interface ChildProps {
+  title: string;
+  progress: number;
+}
+
+const InnerProgressCard = ({ title, progress }: ChildProps) => {
   return (
     <View className="flex flex-col gap-2 py-1">
-      <Text className="text-base-content/75 text-sm">Dairy</Text>
+      <Text className="text-base-content/75 text-sm">{title}</Text>
       <Progress.Bar
-        progress={0.3}
+        progress={progress}
         width={null}
         height={20}
         color={"#419400"}
