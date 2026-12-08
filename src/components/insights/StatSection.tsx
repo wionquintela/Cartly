@@ -1,12 +1,12 @@
 import { View } from "react-native";
-import CategoryStatsCard from "./CategoryStatsCard";
+import CategoryProgressCard from "./CategoryProgressCard";
 import ProgressCard from "./ProgressCard";
 
 const StatSection = () => {
   return (
     <View>
       <ProgressCard />
-      <CategoryStatsCard />
+      <CategoryProgressCard />
     </View>
   );
 };
