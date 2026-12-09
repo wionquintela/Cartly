@@ -14,18 +14,17 @@ const ProgressCard = () => {
   return (
     <View className="mt-5 flex-1 flex-col bg-base-100 rounded-3xl border border-base-300 p-5">
       <View className="flex flex-row justify-between">
-        <Text className="text-base-content">Completion rate</Text>
+        <Text className="text-base-content/75">Completion rate</Text>
         <Text className="text-primary">{percentage}%</Text>
       </View>
       <View className="mt-4">
         <Progress.Bar
           progress={progress}
           width={null}
-          height={20}
+          height={10}
           color={"#419400"}
-          borderWidth={1}
-          borderColor={"#181C16"}
-          unfilledColor={"#EBF0E1"}
+          borderWidth={0}
+          unfilledColor={"#A6D96A40"}
         />
       </View>
     </View>

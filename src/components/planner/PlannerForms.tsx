@@ -183,10 +183,10 @@ const PlannerForms = () => {
         <Pressable onPress={() => addToList()}>
           {({ pressed }) => (
             <View
-              className={`${pressed ? "bg-neutral" : ""} mt-3 flex justify-center items-center rounded-md p-5 border border-base-300`}
+              className={`${pressed ? "bg-neutral" : "bg-primary"} mt-3 flex justify-center items-center rounded-xl p-5 border border-base-300`}
             >
               <Text
-                className={`${pressed ? "text-base-100" : "text-base-content"} font-bold`}
+                className={`${pressed ? "text-white" : "text-base-100"} font-bold`}
               >
                 {loading ? "Adding..." : "Add to List"}
               </Text>
