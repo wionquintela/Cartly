@@ -27,7 +27,7 @@ const ListHeroCard = () => {
           <Progress.Bar
             progress={progress}
             width={null}
-            height={20}
+            height={10}
             color={"#419400"}
             borderWidth={1}
             borderColor={"#181C16"}

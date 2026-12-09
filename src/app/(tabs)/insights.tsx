@@ -1,3 +1,4 @@
+import HighPriorityCard from "@/components/insights/HighPriorityCard";
 import InsightsHeroSection from "@/components/insights/InsightsHeroSection";
 import StatSection from "@/components/insights/StatSection";
 import TabScreenBackground from "@/components/TabScreenBackground";
@@ -12,6 +13,7 @@ const InsightsPage = () => {
         <ScrollView showsVerticalScrollIndicator={false}>
           <InsightsHeroSection />
           <StatSection />
+          <HighPriorityCard />
         </ScrollView>
       </SafeAreaView>
     </View>
