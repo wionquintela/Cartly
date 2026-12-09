@@ -20,11 +20,31 @@ const CategoryStatsCard = () => {
     items.filter((item) => item.category === "Bakery" && item.purchased)
       .length / items.filter((item) => item.category === "Bakery").length;
   const categories = [
-    { title: "Dairy", progress: dairyProgress },
-    { title: "Produce", progress: produceProgress },
-    { title: "Snacks", progress: snackProgress },
-    { title: "Pantry", progress: pantryProgress },
-    { title: "Bakery", progress: bakeryProgress },
+    {
+      title: "Dairy",
+      progress: dairyProgress,
+      total: items.filter((item) => item.category === "Dairy").length,
+    },
+    {
+      title: "Produce",
+      progress: produceProgress,
+      total: items.filter((item) => item.category === "Produce").length,
+    },
+    {
+      title: "Snacks",
+      progress: snackProgress,
+      total: items.filter((item) => item.category === "Snacks").length,
+    },
+    {
+      title: "Pantry",
+      progress: pantryProgress,
+      total: items.filter((item) => item.category === "Pantry").length,
+    },
+    {
+      title: "Bakery",
+      progress: bakeryProgress,
+      total: items.filter((item) => item.category === "Bakery").length,
+    },
   ];
 
   if (isLoading) {
@@ -33,7 +53,7 @@ const CategoryStatsCard = () => {
 
   return (
     <View className="mt-3 flex-1 flex-col bg-base-100 rounded-3xl border border-base-300 p-5">
-      <Text className="text-base-content">Item by category</Text>
+      <Text className="text-base-content/75">Item by category</Text>
       <View className="mt-4">
         {categories.map((category, index) => {
           return <InnerProgressCard {...category} key={index} />;
