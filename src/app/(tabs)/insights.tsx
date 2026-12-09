@@ -2,7 +2,7 @@ import HighPriorityCard from "@/components/insights/HighPriorityCard";
 import InsightsHeroSection from "@/components/insights/InsightsHeroSection";
 import StatSection from "@/components/insights/StatSection";
 import TabScreenBackground from "@/components/TabScreenBackground";
-import { ScrollView, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const InsightsPage = () => {
@@ -14,6 +14,9 @@ const InsightsPage = () => {
           <InsightsHeroSection />
           <StatSection />
           <HighPriorityCard />
+          <Pressable className="flex justify-center items-center p-4 my-5 bg-primary rounded-xl">
+            <Text className="text-white">Clear completed items</Text>
+          </Pressable>
         </ScrollView>
       </SafeAreaView>
     </View>

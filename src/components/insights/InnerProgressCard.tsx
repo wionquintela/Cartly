@@ -19,9 +19,8 @@ const InnerProgressCard = ({ title, progress, total }: ChildProps) => {
         width={null}
         height={8}
         color={"#419400"}
-        borderWidth={1}
-        borderColor={"#181C16"}
-        unfilledColor={"#EBF0E1"}
+        borderWidth={0}
+        unfilledColor={"#A6D96A40"}
       />
     </View>
   );
