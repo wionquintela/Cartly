@@ -3,7 +3,7 @@ import { SquareArrowRightExit } from "lucide-react-native";
 import { cssInterop } from "nativewind";
 import { useState } from "react";
 import { ActivityIndicator, Image, Pressable, Text, View } from "react-native";
-import CustomModal from "../Modal";
+import { DecisionModal } from "../Modal";
 
 cssInterop(SquareArrowRightExit, {
   className: {
@@ -34,25 +34,16 @@ const UserCard = () => {
     }
   }
 
-  async function hey() {
-    setLoading(true);
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-    } catch (error) {
-    } finally {
-      setLoading(false);
-    }
-  }
-
   return (
     <>
       {showModal ? (
-        <CustomModal
-          title="Failed sign out"
-          subtitle="Please try again later."
-          buttonText="OK"
+        <DecisionModal
+          title="Are you sure?"
+          subtitle="You're trying to sign out from Cartly"
+          buttonText="Yes"
           showModal={showModal}
           setShowModal={setShowModal}
+          decisionFunction={handleSignOut}
         />
       ) : null}
       <View className="flex flex-row justify-between gap-4 items-center w-full border border-base-300 rounded-[25px] p-5 bg-base-100">
@@ -71,7 +62,10 @@ const UserCard = () => {
             {user?.primaryEmailAddress?.emailAddress}
           </Text>
         </View>
-        <Pressable onPress={() => hey()} className="rounded-lg p-3 bg-red-100">
+        <Pressable
+          onPress={() => setShowModal(true)}
+          className="rounded-lg p-3 bg-red-100"
+        >
           {loading ? (
             <ActivityIndicator size={20} color="#ef4444" />
           ) : (

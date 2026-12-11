@@ -5,7 +5,7 @@ import { memo, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import CategoryBadge from "../CategoryBadge";
 import CircleCheckbox from "../CircleCheckbox";
-import CustomModal from "../Modal";
+import { AlertModal } from "../Modal";
 import PriorityBadge from "../PriorityBadge";
 
 cssInterop(Ionicons, {
@@ -60,7 +60,7 @@ const ListCard = memo(
 
     return (
       <>
-        <CustomModal
+        <AlertModal
           title="Error"
           subtitle="Failed removing item, please try again"
           buttonText="OK"

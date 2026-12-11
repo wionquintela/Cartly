@@ -9,7 +9,7 @@ import { cssInterop } from "nativewind";
 import { useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import CategoryBadge from "../CategoryBadge";
-import CustomModal from "../Modal";
+import { AlertModal } from "../Modal";
 import PriorityBadge from "../PriorityBadge";
 
 cssInterop(Ionicons, {
@@ -84,7 +84,7 @@ const PlannerForms = () => {
   return (
     <>
       {error ? (
-        <CustomModal
+        <AlertModal
           title={error.title}
           subtitle={error.message}
           buttonText="OK"
