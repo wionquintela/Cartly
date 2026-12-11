@@ -1,4 +1,4 @@
-import CustomModal from "@/components/Modal";
+import { AlertModal } from "@/components/Modal";
 import useSocialAuth from "@/hooks/useSocialAuth";
 import { useSignIn, useSignUp } from "@clerk/expo";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -278,7 +278,7 @@ export default function SignInScreen() {
       <View className="absolute -bottom-16 -left-16 w-64 h-64 rounded-3xl rotate-45 bg-emerald-500/20" />
 
       <View className="my-1">
-        <CustomModal
+        <AlertModal
           title={isSignUpMode ? "Sign up failed" : "Sign in failed"}
           subtitle={errorMessage}
           buttonText="Close"

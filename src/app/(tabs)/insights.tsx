@@ -1,7 +1,7 @@
 import HighPriorityCard from "@/components/insights/HighPriorityCard";
 import InsightsHeroSection from "@/components/insights/InsightsHeroSection";
 import StatSection from "@/components/insights/StatSection";
-import CustomModal from "@/components/Modal";
+import { AlertModal } from "@/components/Modal";
 import TabScreenBackground from "@/components/TabScreenBackground";
 import { useGroceryStore } from "@/store/grocery-store";
 import { useState } from "react";
@@ -30,7 +30,7 @@ const InsightsPage = () => {
   return (
     <View className="flex-1 bg-base-200 pt-5 px-5">
       {showModal ? (
-        <CustomModal
+        <AlertModal
           title="Error"
           subtitle="Failed clearing purchased."
           buttonText="OK"
