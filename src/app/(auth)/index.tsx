@@ -396,7 +396,7 @@ export default function SignInScreen() {
                 <Pressable
                   key={index}
                   onPress={() => handleSocialAuth(`oauth_${app}`)}
-                  className="mx-3 p-3 bg-neutral rounded-md shadow-sm active:bg-neutral/50"
+                  className="mx-3 p-3 bg-primary rounded-md shadow-sm active:bg-neutral/50"
                 >
                   {({ pressed }) => (
                     <Ionicons
