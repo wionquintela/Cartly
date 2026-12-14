@@ -52,3 +52,21 @@ export const updateGroceryItemQuantity = async (input: {
   if (!rows.length) return;
   return rows[0];
 };
+
+//set purchased
+export const setGroceryItemPurchased = async (input: {
+  id: string;
+  purchased: boolean;
+}) => {
+  const rows = await offlineDb
+    .update(groceryItems)
+    .set({
+      purchased: input.purchased,
+      updated_at: Date.now(),
+    })
+    .where(eq(groceryItems.id, input.id))
+    .returning();
+
+  if (!rows.length) return;
+  return rows[0];
+};
