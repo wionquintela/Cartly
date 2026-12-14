@@ -70,3 +70,14 @@ export const setGroceryItemPurchased = async (input: {
   if (!rows.length) return;
   return rows[0];
 };
+
+//delete item
+export const deleteGroceryItem = async (input: { id: string }) => {
+  const rows = await offlineDb
+    .delete(groceryItems)
+    .where(eq(groceryItems.id, input.id))
+    .returning();
+
+  if (!rows.length) return;
+  return rows[0];
+};
