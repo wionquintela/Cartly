@@ -81,3 +81,13 @@ export const deleteGroceryItem = async (input: { id: string }) => {
   if (!rows.length) return;
   return rows[0];
 };
+
+//clear/delete all completed items
+export const deletePurchasedItems = async () => {
+  const rows = await offlineDb
+    .delete(groceryItems)
+    .where(eq(groceryItems.purchased, true))
+    .returning();
+
+  return rows;
+};
