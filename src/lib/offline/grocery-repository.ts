@@ -1,4 +1,4 @@
-import { desc } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import * as Crypto from "expo-crypto";
 
 import { offlineDb } from "./db";
@@ -32,5 +32,23 @@ export const createGroceryItem = async (input: {
     })
     .returning();
 
+  return rows[0];
+};
+
+//update quantity
+export const updateGroceryItemQuantity = async (input: {
+  id: string;
+  quantity: number;
+}) => {
+  const rows = await offlineDb
+    .update(groceryItems)
+    .set({
+      quantity: Math.max(1, Math.floor(input.quantity)),
+      updated_at: Date.now(),
+    })
+    .where(eq(groceryItems.id, input.id))
+    .returning();
+
+  if (!rows.length) return;
   return rows[0];
 };
