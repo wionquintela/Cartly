@@ -78,5 +78,8 @@ export const deleteGroceryItem = async (id: string) => {
 
 //delete all purchased = true items
 export const deletePurchasedItems = async () => {
-  await db.delete(groceryItems).where(eq(groceryItems.purchased, true)); // delete all purchased items
+  await db
+    .delete(groceryItems)
+    .where(eq(groceryItems.purchased, true))
+    .returning(); // delete all purchased items
 };
