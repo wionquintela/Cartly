@@ -1,4 +1,4 @@
-import { CreateItemInput, GroceryItem } from "@/store/grocery-store";
+import type { CreateItemInput, GroceryItem } from "@/store/grocery-store";
 import {
   createGroceryItem,
   deleteGroceryItem,

@@ -1,24 +1,36 @@
 import { desc, eq } from "drizzle-orm";
 import * as Crypto from "expo-crypto";
+import { CreateItemInput, GroceryItem } from "./../../store/grocery-store";
 
 import { offlineDb } from "./db";
 import { groceryItems } from "./schema";
 
+//automatically figures out data types
+type GroceryRow = typeof groceryItems.$inferSelect;
+
+//set type as application data type from store
+const toGroceryItem = (row: GroceryRow): GroceryItem => {
+  return {
+    ...row,
+    category: row.category as GroceryItem["category"],
+    priority: row.priority as GroceryItem["priority"],
+  };
+};
+
 //get all
-export const listGroceryItems = async () => {
-  return offlineDb
+export const listGroceryItems = async (): Promise<GroceryItem[]> => {
+  const rows = await offlineDb
     .select()
     .from(groceryItems)
     .orderBy(desc(groceryItems.updated_at));
+
+  return rows.map(toGroceryItem); //map through rows and uses the toGroceryItem data type setter
 };
 
 //create an item
-export const createGroceryItem = async (input: {
-  name: string;
-  category: string;
-  quantity: number;
-  priority: string;
-}) => {
+export const createGroceryItem = async (
+  input: CreateItemInput,
+): Promise<GroceryItem> => {
   const rows = await offlineDb
     .insert(groceryItems)
     .values({
@@ -32,14 +44,20 @@ export const createGroceryItem = async (input: {
     })
     .returning();
 
-  return rows[0];
+  const row = rows[0];
+  //error
+  if (!row) {
+    throw new Error("Failed to create grocery item");
+  }
+  //
+  return toGroceryItem(row);
 };
 
 //update quantity
 export const updateGroceryItemQuantity = async (input: {
   id: string;
   quantity: number;
-}) => {
+}): Promise<GroceryItem | null> => {
   const rows = await offlineDb
     .update(groceryItems)
     .set({
@@ -49,15 +67,16 @@ export const updateGroceryItemQuantity = async (input: {
     .where(eq(groceryItems.id, input.id))
     .returning();
 
-  if (!rows.length) return;
-  return rows[0];
+  const row = rows[0];
+  if (!row) return null; //return null
+  return toGroceryItem(row);
 };
 
 //set purchased
 export const setGroceryItemPurchased = async (input: {
   id: string;
   purchased: boolean;
-}) => {
+}): Promise<GroceryItem | null> => {
   const rows = await offlineDb
     .update(groceryItems)
     .set({
@@ -67,27 +86,31 @@ export const setGroceryItemPurchased = async (input: {
     .where(eq(groceryItems.id, input.id))
     .returning();
 
-  if (!rows.length) return;
-  return rows[0];
+  const row = rows[0];
+  if (!row) return null;
+  return toGroceryItem(row);
 };
 
 //delete item
-export const deleteGroceryItem = async (input: { id: string }) => {
+export const deleteGroceryItem = async (input: {
+  id: string;
+}): Promise<GroceryItem | null> => {
   const rows = await offlineDb
     .delete(groceryItems)
     .where(eq(groceryItems.id, input.id))
     .returning();
 
-  if (!rows.length) return;
-  return rows[0];
+  const row = rows[0];
+  if (!row) return null;
+  return toGroceryItem(row);
 };
 
 //clear/delete all completed items
-export const deletePurchasedItems = async () => {
+export const deletePurchasedItems = async (): Promise<GroceryItem[]> => {
   const rows = await offlineDb
     .delete(groceryItems)
     .where(eq(groceryItems.purchased, true))
     .returning();
 
-  return rows;
+  return rows.map(toGroceryItem);
 };
