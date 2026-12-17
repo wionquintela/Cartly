@@ -5,6 +5,18 @@ import { CreateItemInput, GroceryItem } from "./../../store/grocery-store";
 import { offlineDb } from "./db";
 import { groceryItems } from "./schema";
 
+//automatically figures out data types
+type GroceryRow = typeof groceryItems.$inferSelect;
+
+//set type as application data type from store
+const toGroceryItem = (row: GroceryRow): GroceryItem => {
+  return {
+    ...row,
+    category: row.category as GroceryItem["category"],
+    priority: row.priority as GroceryItem["priority"],
+  };
+};
+
 //get all
 export const listGroceryItems = async (): Promise<GroceryItem[]> => {
   const rows = await offlineDb
@@ -12,11 +24,7 @@ export const listGroceryItems = async (): Promise<GroceryItem[]> => {
     .from(groceryItems)
     .orderBy(desc(groceryItems.updated_at));
 
-  return rows.map((row) => ({
-    ...row, //return all
-    category: row.category as GroceryItem["category"], //set type for category from boilerplate
-    priority: row.priority as GroceryItem["priority"], //set type for priority from boilerplate
-  }));
+  return rows.map(toGroceryItem); //map through rows and uses the toGroceryItem data type setter
 };
 
 //create an item
@@ -42,11 +50,7 @@ export const createGroceryItem = async (
     throw new Error("Failed to create grocery item");
   }
   //
-  return {
-    ...row,
-    category: row.category as GroceryItem["category"],
-    priority: row.priority as GroceryItem["priority"],
-  };
+  return toGroceryItem(row);
 };
 
 //update quantity
@@ -65,11 +69,7 @@ export const updateGroceryItemQuantity = async (input: {
 
   const row = rows[0];
   if (!row) return null; //return null
-  return {
-    ...row,
-    category: row.category as GroceryItem["category"],
-    priority: row.priority as GroceryItem["priority"],
-  };
+  return toGroceryItem(row);
 };
 
 //set purchased
@@ -88,11 +88,7 @@ export const setGroceryItemPurchased = async (input: {
 
   const row = rows[0];
   if (!row) return null;
-  return {
-    ...row,
-    category: row.category as GroceryItem["category"],
-    priority: row.priority as GroceryItem["priority"],
-  };
+  return toGroceryItem(row);
 };
 
 //delete item
@@ -106,11 +102,7 @@ export const deleteGroceryItem = async (input: {
 
   const row = rows[0];
   if (!row) return null;
-  return {
-    ...row,
-    category: row.category as GroceryItem["category"],
-    priority: row.priority as GroceryItem["priority"],
-  };
+  return toGroceryItem(row);
 };
 
 //clear/delete all completed items
@@ -120,9 +112,5 @@ export const deletePurchasedItems = async (): Promise<GroceryItem[]> => {
     .where(eq(groceryItems.purchased, true))
     .returning();
 
-  return rows.map((row) => ({
-    ...row,
-    category: row.category as GroceryItem["category"],
-    priority: row.priority as GroceryItem["priority"],
-  }));
+  return rows.map(toGroceryItem);
 };
