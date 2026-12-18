@@ -1,7 +1,6 @@
 import { useGroceryStore } from "@/store/grocery-store";
 import { View } from "react-native";
 import InsightCard from "./InsightCard";
-import UserCard from "./UserCard";
 
 const InsightsHeroSection = () => {
   const { items } = useGroceryStore();
@@ -15,7 +14,7 @@ const InsightsHeroSection = () => {
 
   return (
     <View>
-      <UserCard />
+      {/* <UserCard /> */}
       <View className="flex flex-row mt-5 gap-2 items-stretch">
         {insightCardContent.map((insight, index) => {
           return (

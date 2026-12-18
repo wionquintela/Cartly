@@ -2,16 +2,13 @@ import ListCard from "@/components/list/ListCard";
 import ListHeroCard from "@/components/list/ListHeroCard";
 import TabScreenBackground from "@/components/TabScreenBackground";
 import { useGroceryStore } from "@/store/grocery-store";
-import { useClerk, useUser } from "@clerk/expo";
 import { useEffect, useState } from "react";
 import { FlatList, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const ListScreen = () => {
-  const { user, isLoaded } = useUser();
   const [loading, setLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
-  const { signOut } = useClerk();
 
   const { loadItems, items } = useGroceryStore();
 
@@ -20,22 +17,6 @@ const ListScreen = () => {
   useEffect(() => {
     loadItems();
   }, []);
-
-  if (!isLoaded) {
-    return <Text>Loading...</Text>;
-  }
-
-  async function handleSignOut() {
-    try {
-      setLoading(true);
-      await signOut();
-    } catch (error) {
-      console.log("Sign out error:", JSON.stringify(error, null, 2));
-    } finally {
-      setLoading(false);
-      setShowModal(!showModal);
-    }
-  }
 
   console.log(items);
 
