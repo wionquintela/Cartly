@@ -41,8 +41,8 @@ const InsightsPage = () => {
       <TabScreenBackground />
       <SafeAreaView className="flex-1" edges={["top"]}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <InsightsHeroSection />
           <StatSection />
+          <InsightsHeroSection />
           <HighPriorityCard />
           <Pressable
             onPress={() => clearPurchasedItems()}
