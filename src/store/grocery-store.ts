@@ -1,4 +1,10 @@
 import { create } from "zustand";
+import {
+  createGroceryItem,
+  listGroceryItems,
+  setGroceryItemPurchased,
+  updateGroceryItemQuantity,
+} from "../lib/offline/grocery-repository";
 
 export type GroceryCategory =
   "Produce" | "Dairy" | "Bakery" | "Pantry" | "Snacks";
@@ -46,17 +52,11 @@ export const useGroceryStore = create<GroceryStore>((set, get) => ({
     //loading
     set({ isLoading: true, error: null });
     try {
-      //fetch all items default GET() from api
-      const res = await fetch("/api/items");
-      //set json response items in state
-      const payload = (await res.json()) as ItemsResponse;
-
-      if (!res.ok) {
-        throw new Error(`Request failed ${res.status}`);
-      }
+      //fetch all items from sqlite repository functions
+      const res = await listGroceryItems();
 
       //on success set items from payload
-      set({ items: payload.items });
+      set({ items: res });
     } catch (error) {
       console.log("Error loading items:", error);
       set({ error: "Something went wrong" });
@@ -67,27 +67,14 @@ export const useGroceryStore = create<GroceryStore>((set, get) => ({
   addItem: async (input) => {
     set({ error: null });
     try {
-      const res = await fetch("/api/items", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: input.name,
-          category: input.category,
-          quantity: input.quantity,
-          priority: input.priority,
-        }),
-      });
-      const payload = (await res.json()) as ItemResponse;
-
-      if (!res.ok) {
-        throw new Error(`Request failed ${res.status}`);
-      }
+      //uses sqlite
+      const res = await createGroceryItem(input);
 
       //pushes old state back and add the new item into the array as first
       set((state) => ({
-        items: [payload.item, ...state.items],
+        items: [res, ...state.items],
       }));
-      return payload.item;
+      return res;
     } catch (error) {
       console.log("Error adding item:", error);
       set({ error: "Something went wrong" });
@@ -105,22 +92,15 @@ export const useGroceryStore = create<GroceryStore>((set, get) => ({
         ),
       }));
 
-      const res = await fetch(`/api/items/${id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ quantity: nextQuantity }),
-      });
-      const payload = (await res.json()) as ItemResponse;
-      if (!res.ok) {
-        throw new Error(`Request failed ${res.status}`);
-      }
+      const res = await updateGroceryItemQuantity({ id, quantity });
 
-      //map all items then only change where id matches and retains other
-      set((state) => ({
-        items: state.items.map((item) =>
-          item.id === id ? payload.item : item,
-        ),
-      }));
+      //since it could be also null so check if res exist
+      if (res) {
+        //map all items then only change where id matches and retains other
+        set((state) => ({
+          items: state.items.map((item) => (item.id === id ? res : item)),
+        }));
+      }
     } catch (error) {
       console.log("Error updating item quantity:", error);
       set({ error: "Something went wrong" });
@@ -142,21 +122,18 @@ export const useGroceryStore = create<GroceryStore>((set, get) => ({
         ),
       }));
 
-      const res = await fetch(`/api/items/${id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ purchased: nextPurchased }), //set purchased as true
+      const res = await setGroceryItemPurchased({
+        id,
+        purchased: nextPurchased,
       });
-      const payload = (await res.json()) as ItemResponse;
-      if (!res.ok) {
-        throw new Error(`Request failed ${res.status}`);
+
+      if (!res) {
+        return;
       }
 
       //map all items then only change where id matches and retains other
       set((state) => ({
-        items: state.items.map((item) =>
-          item.id === id ? payload.item : item,
-        ),
+        items: state.items.map((item) => (item.id === id ? res : item)),
       }));
     } catch (error) {
       console.log("Error updating purchased boolean:", error);
