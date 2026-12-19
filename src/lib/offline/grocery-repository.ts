@@ -1,6 +1,6 @@
 import { desc, eq } from "drizzle-orm";
 import * as Crypto from "expo-crypto";
-import { CreateItemInput, GroceryItem } from "./../../store/grocery-store";
+import type { CreateItemInput, GroceryItem } from "./../../store/grocery-store";
 
 import { offlineDb } from "./db";
 import { groceryItems } from "./schema";
