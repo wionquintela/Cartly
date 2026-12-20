@@ -1,7 +1,7 @@
 import { NativeTabs } from "expo-router/native-tabs";
 import { useColorScheme } from "react-native";
 
-const TabsLayout = () => {
+export default function TabsLayout() {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === "dark";
 
@@ -66,6 +66,4 @@ const TabsLayout = () => {
       </NativeTabs.Trigger>
     </NativeTabs>
   );
-};
-
-export default TabsLayout;
+}
