@@ -38,7 +38,9 @@
       "@clerk/expo-native-components",
       "expo-web-browser",
       "expo-image",
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-secure-store",
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true,

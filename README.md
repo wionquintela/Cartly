@@ -1,5 +1,5 @@
 # Cartly
 
 > **Note:** This project is currently in active development (WIP) and is not ready for production use.
-> 
-A grocery list application developed in React Native.
+
+An offline grocery list note-taking application developed in React Native.
