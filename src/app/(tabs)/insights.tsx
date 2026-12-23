@@ -8,7 +8,7 @@ import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const InsightsPage = () => {
+export default function InsightsPage() {
   const { items, clearPurchased } = useGroceryStore();
   const [isLoading, setIsLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
@@ -65,6 +65,4 @@ const InsightsPage = () => {
       </SafeAreaView>
     </View>
   );
-};
-
-export default InsightsPage;
+}

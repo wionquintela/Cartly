@@ -3,7 +3,8 @@ import PlannerHeroCard from "@/components/planner/PlannerHeroCard";
 import TabScreenBackground from "@/components/TabScreenBackground";
 import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-const PlannerPage = () => {
+
+export default function PlannerPage() {
   return (
     <View className="flex-1 bg-base-200 pt-5 px-5">
       <TabScreenBackground />
@@ -25,6 +26,4 @@ const PlannerPage = () => {
       </SafeAreaView>
     </View>
   );
-};
-
-export default PlannerPage;
+}
