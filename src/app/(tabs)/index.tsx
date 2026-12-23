@@ -6,13 +6,11 @@ import { useEffect, useState } from "react";
 import { FlatList, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const ListScreen = () => {
+export default function ListScreen() {
   const [loading, setLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
 
   const { loadItems, items } = useGroceryStore();
-
-  console.log("LIST SCREEN MOUNTED");
 
   useEffect(() => {
     loadItems();
@@ -50,6 +48,4 @@ const ListScreen = () => {
       />
     </SafeAreaView>
   );
-};
-
-export default ListScreen;
+}
