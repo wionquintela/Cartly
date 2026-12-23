@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import {
   createGroceryItem,
+  deleteGroceryItem,
   listGroceryItems,
   setGroceryItemPurchased,
   updateGroceryItemQuantity,
@@ -143,12 +144,8 @@ export const useGroceryStore = create<GroceryStore>((set, get) => ({
   removeItem: async (id) => {
     set({ error: null });
     try {
-      const res = await fetch(`/api/items/${id}`, {
-        method: "DELETE",
-      });
-      if (!res.ok) {
-        throw new Error(`Request failed ${res.status}`);
-      }
+      const res = await deleteGroceryItem({ id });
+
       //only show items where id is not same so the item with same id will be removed
       set((state) => ({
         items: state.items.filter((item) => item.id !== id),
