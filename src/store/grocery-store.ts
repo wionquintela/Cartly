@@ -2,6 +2,7 @@ import { create } from "zustand";
 import {
   createGroceryItem,
   deleteGroceryItem,
+  deletePurchasedItems,
   listGroceryItems,
   setGroceryItemPurchased,
   updateGroceryItemQuantity,
@@ -158,12 +159,8 @@ export const useGroceryStore = create<GroceryStore>((set, get) => ({
   clearPurchased: async () => {
     set({ error: null });
     try {
-      const res = await fetch("/api/items/clear-purchase", {
-        method: "POST",
-      });
-      if (!res.ok) {
-        throw new Error(`Request failed ${res.status}`);
-      }
+      const res = await deletePurchasedItems();
+
       //only show where items are not purchased so purchased items are cleared
       const items = get().items.filter((item) => !item.purchased);
       set({ items });
