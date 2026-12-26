@@ -4,4 +4,4 @@
 
 An offline grocery list note-taking application developed in React Native and Expo.
 
-Developed by: Wion Quintela
+Developed by: Wion M. Quintela
