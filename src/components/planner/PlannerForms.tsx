@@ -39,6 +39,8 @@ const PlannerForms = () => {
     category: GroceryCategory | "";
     priority: GroceryPriority | "";
   }>({ name: "", quantity: 1, category: "", priority: "" });
+  const isFormEmpty =
+    !item.name.trim() || !item.quantity || !item.category || !item.priority;
   const [loading, setLoading] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [error, setError] = useState<{ title: string; message: string } | null>(
@@ -180,11 +182,15 @@ const PlannerForms = () => {
             })}
           </View>
         </View>
-        <Pressable onPress={addToList} disabled={loading}>
+        <Pressable onPress={addToList} disabled={loading || isFormEmpty}>
           {({ pressed }) => (
             <View
               className={`mt-3 flex justify-center items-center rounded-xl p-5 border border-base-300 ${
-                pressed ? "bg-neutral" : "bg-primary"
+                isFormEmpty || loading
+                  ? "bg-neutral opacity-50"
+                  : pressed
+                    ? "bg-neutral"
+                    : "bg-primary"
               }`}
             >
               <Text className="font-bold text-base-100">
