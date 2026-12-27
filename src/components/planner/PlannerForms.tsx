@@ -4,7 +4,6 @@ import {
   useGroceryStore,
 } from "@/store/grocery-store";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import { cssInterop } from "nativewind";
 import { useState } from "react";
@@ -181,19 +180,17 @@ const PlannerForms = () => {
             })}
           </View>
         </View>
-        <Pressable onPress={() => addToList()}>
+        <Pressable onPress={addToList} disabled={loading}>
           {({ pressed }) => (
-            <LinearGradient
-              colors={pressed ? ["#558B2F", "#33691E"] : ["#A6D96A", "#419400"]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              className="mt-3 flex justify-center items-center rounded-xl p-5 border border-base-300"
-              style={{ opacity: loading ? 0.7 : 1 }}
+            <View
+              className={`mt-3 flex justify-center items-center rounded-xl p-5 border border-base-300 ${
+                pressed ? "bg-neutral" : "bg-primary"
+              }`}
             >
               <Text className="font-bold text-base-100">
                 {loading ? "Adding..." : "Add to List"}
               </Text>
-            </LinearGradient>
+            </View>
           )}
         </Pressable>
       </View>
