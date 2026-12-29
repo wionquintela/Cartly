@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "cartly",
-    "slug": "cartly",
+    "name": "Cartly",
+    "slug": "Cartly",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/cart.png",
     "scheme": "cartly",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -12,10 +12,8 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "foregroundImage": "./assets/images/cart.png",
+        "backgroundColor": "#E6F4FE"
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.wionquintela.cartly"
@@ -29,13 +27,11 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#E6F4FE",
+          "image": "./assets/images/cart.png",
+          "imageWidth": 150
         }
       ],
-      "@clerk/expo",
-      "@clerk/expo-native-components",
       "expo-web-browser",
       "expo-image",
       "expo-sqlite",
